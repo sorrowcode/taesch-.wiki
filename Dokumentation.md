@@ -2,8 +2,6 @@
 
 ## [Architektur](Architektur)
 
-## [Workflow Spezifikation](Workflow Spezifikation)
+## [Workflow](Workflow)
 
 ## [Changelog](Changelog)
-
-## []

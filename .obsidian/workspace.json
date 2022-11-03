@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "25.10.2022.md",
+                "file": "Dokumentation.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "25.10.2022.md",
+                "file": "Dokumentation.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "25.10.2022.md",
+                "file": "Dokumentation.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "25.10.2022.md"
+                "file": "Dokumentation.md"
               }
             }
           }
@@ -138,15 +138,15 @@
   },
   "active": "4d5b282ffd02cfbc",
   "lastOpenFiles": [
+    "Workflow.md",
+    "Dokumentation.md",
+    "25.10.2022.md",
     "Termine.md",
     "24.10.2022.md",
     "19.10.2022.md",
     "18.10.2022.md",
     "17.10.2022.md",
     "Daily.md",
-    "10.10.2022.md",
-    "06.10.2022.md",
-    "Architektur.md",
-    "Dokumentation.md"
+    "10.10.2022.md"
   ]
 }

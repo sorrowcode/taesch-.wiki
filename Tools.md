@@ -1,0 +1,12 @@
+- [Github](https://github.com/sorrowcode/taesch-)
+- [Flutter Dev](https://flutter.dev/)
+- [Dart](https://dart.dev/)
+- [MVVM](https://de.wikipedia.org/wiki/Model_View_ViewModel)
+- [Testing](https://docs.flutter.dev/testing)
+  - Unit-Tests
+  - Widget-Tests
+- [Firebase](https://firebase.google.com/)
+- [Firebase/Firestore](https://firebase.google.com/docs/firestore)
+- [Origami Studios](https://origami.design/)
+- Android-Studio / Visual Studio Code
+- Mermaid(js) / PlantUML & Markdown

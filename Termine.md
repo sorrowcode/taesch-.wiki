@@ -1,0 +1,7 @@
+- [25.10.2022](25.10.2022), 21:00 Uhr - Sprint Planning
+- [24.10.2022](24.10.2022)
+- [19.10.2022](19.10.2022)
+- [18.10.2022](18.10.2022), 19:00 Uhr - Hinzufügen von Stories und Tasks zum laufenden Sprint
+- [17.10.2022](17.10.2022)
+- [10.10.2022](10.10.2022), 15:30 Uhr - Projektspezifikation + Sprintplanning
+- [06.10.2022](06.10.2022), 15:30 Uhr - Projektdefinition

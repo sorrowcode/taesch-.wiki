@@ -1,0 +1,152 @@
+{
+  "main": {
+    "id": "854c15a410a7ef88",
+    "type": "split",
+    "children": [
+      {
+        "id": "1b44fb2dcc91a628",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4d5b282ffd02cfbc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "25.10.2022.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "79691246062950b0",
+    "type": "split",
+    "children": [
+      {
+        "id": "6dae48c2b6536278",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3c39730f85cd2823",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "653607b4c6912e02",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "bc1f7738aec33cb3",
+            "type": "leaf",
+            "state": {
+              "type": "starred",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "960522325aa95ed7",
+    "type": "split",
+    "children": [
+      {
+        "id": "0faee66ce5a82732",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e58de061f0620cc8",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "25.10.2022.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "efc926001ddec479",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "25.10.2022.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "e1aa54ee8960e758",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              }
+            }
+          },
+          {
+            "id": "7a812a37a557b81b",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "25.10.2022.md"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "active": "4d5b282ffd02cfbc",
+  "lastOpenFiles": [
+    "Termine.md",
+    "24.10.2022.md",
+    "19.10.2022.md",
+    "18.10.2022.md",
+    "17.10.2022.md",
+    "Daily.md",
+    "10.10.2022.md",
+    "06.10.2022.md",
+    "Architektur.md",
+    "Dokumentation.md"
+  ]
+}

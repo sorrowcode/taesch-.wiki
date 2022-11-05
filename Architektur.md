@@ -46,10 +46,15 @@ OSMQueries : +OSMQueryBuilder()$ String
 
 class Repository
 Repository : +isDarkModeEnabled bool
-Repository : +shoppingListItems List~ShoppingListItem~
-Repository : +shopsCache List~MapSpot~
+Repository : -_shoppingListItems List~ShoppingListItem~
+Repository : +shoppingListSize ValueNotifier~int~
+Repository o-- ValueNotifier~int~
+Repository : +shopsCache List~Shop~
+Repository : +shopsCacheSize ValueNotifier~int~
+Repository o-- ValueNotifier~int~
 Repository : -_singleton$ Repository
 Repository o-- Repository
+Repository : +shoppingListItems List~ShoppingListItem~
 
 class PersistStorage
 PersistStorage : +read() dynamic
@@ -78,6 +83,10 @@ class _AppState
 _AppState : +build() Widget
 _AppState : +changeTheme() void
 State <|-- _AppState
+
+class Discount
+Discount : -_shoppingListItem List~ShoppingListItem~
+Discount : +shoppingListItem List~ShoppingListItem~
 
 class ErrorCase
 <<enumeration>> ErrorCase
@@ -127,6 +136,14 @@ ScreenState : +settings$ ScreenState
 ScreenState o-- ScreenState
 Enum <|.. ScreenState
 
+class Shop
+Shop : -_spot MapSpot
+Shop o-- MapSpot
+Shop : +discount Discount
+Shop o-- Discount
+Shop : +name String
+Shop : +address String
+
 class ShoppingListItem
 ShoppingListItem : +title String
 ShoppingListItem : +image String
@@ -137,7 +154,8 @@ ShoppingListItem : +toString() String
 
 class Tag
 Tag : +tagName String
-Tag : +prioValue double
+Tag : -_priorityValue double
+Tag : +priorityValue double
 
 class User
 User : +username String
@@ -304,7 +322,6 @@ HomePageVM : +repository Repository
 HomePageVM o-- Repository
 HomePageVM : +screenState ScreenState
 HomePageVM o-- ScreenState
-HomePageVM : +shoppingListItemText$ String
 
 class LoginPageVM
 LoginPageVM : +title String
@@ -336,7 +353,7 @@ NearShopsScreenVM : -_apiQuerier APIQuerier
 NearShopsScreenVM o-- APIQuerier
 NearShopsScreenVM : +repository Repository
 NearShopsScreenVM o-- Repository
-NearShopsScreenVM : +getShops() void
+NearShopsScreenVM : +loadShops() void
 
 class SettingsScreenVM
 SettingsScreenVM : +repository Repository
@@ -346,6 +363,7 @@ SettingsScreenVM : +switchTitle String
 class ShoppingListScreenVM
 ShoppingListScreenVM : +repository Repository
 ShoppingListScreenVM o-- Repository
+
 ```
 
 ## Overpass API

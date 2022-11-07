@@ -363,6 +363,7 @@ SettingsScreenVM : +switchTitle String
 class ShoppingListScreenVM
 ShoppingListScreenVM : +repository Repository
 ShoppingListScreenVM o-- Repository
+
 ```
 
 Sollte das Klassendiagramm etwas zu klein sein, kann durch Klick auf das rechte obere Icon der Quelltext kopiert werden. Damit das dann besser zu sehen ist, kann die Seite https://mermaid.live/ aufgerufen und der Quelltext eingefügt werden. Diese Seite bietet die Möglichkeit, sich das Diagramm etwas näher anzuschauen.

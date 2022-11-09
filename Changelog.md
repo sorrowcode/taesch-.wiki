@@ -1,9 +1,22 @@
-## MVP 3 - v0.3
+## MVP 4 - v0.4
 
 - Verwenden von tatsächlichen Discounts - "Scraping"
 - Verwalten und Persistieren der Einkaufselemente (Server & Client)(Firebase/Firestore)
 - ShoppingListItems Löschverhalten in unterschiedlicher Umgebung anpassen (aus temp Liste oder für immer)
 - Lokales Speichern zu Caching umwandeln
+
+## MVP 3 - v0.3
+
+- Tasks des letzten Sprints
+- Tags hinzufügen/löschen
+- Dynamische OSMQueries
+- Überarbeiten des Theme
+- Marker für die Läden (Dialogfenster soll bei Klick angezeigt werden)
+- Überarbeiten des NearShopsScreen
+- Verbindung von NearShopsScreen mit MapScreen (über Button etc.)
+- Aktualisierung im Hintergrund mit einer Position soll lauffähig werden
+
+
 
 ## MVP 2 - v0.2
 

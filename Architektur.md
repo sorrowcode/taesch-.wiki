@@ -388,3 +388,10 @@ Das Element "area" definiert den zu durchsuchenden Standort, das Tag "shop" filt
 Das Tag "around" steht für den zu durchsuchenden Bereich relativ zum Standort. Hier wird in einem Radius von 2000m mit dem Mittelpunkt `lat: 49.1427; long: 9.2109` (Koordinaten für Heilbronn) nach allen Kartenelementen mit der Beschreibung "supermarket" (also nach allen möglichen Supermärkten) gesucht.
 
 Die Anfrage kann man auf der Online-Plattform [overpass-turbo](https://overpass-turbo.eu/) der Overpass API ausprobieren.
+
+## Priorisierungsalgorithmus
+
+Damit die Einkaufselemente eine Priorisierung erhalten bzw. in eine Reihen gebracht werden können, müssen in aller erster Linie Parameter für die Priorisierung definiert werden. Hierbei haben wir uns auf folgende Parameter geeinigt:
+
+- $Basis = \lbrace produkt : Einkäufe(produkt) \rbrace$
+- $Größe = |Basis|$

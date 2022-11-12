@@ -394,8 +394,8 @@ Die Anfrage kann man auf der Online-Plattform [overpass-turbo](https://overpass-
 Damit die Einkaufselemente eine Priorisierung erhalten bzw. in eine Reihen gebracht werden können, müssen in aller erster Linie Parameter für die Priorisierung definiert werden. Hierbei haben wir uns auf folgende Parameter geeinigt:
 
 - $Produkte = \lbrace produkt1, produkt2, ... \rbrace$
-- $Einkaufszettel \subseteq Produkte \lor Produkte$
-- $Einkauf \subseteq Einkaufszettel \lor Einkaufszettel$
+- $Einkaufszettel \subseteq Produkte$
+- $Einkauf \subseteq Einkaufszettel$
 - $Basis = \lbrace Einkauf1, Einkauf2, ... \rbrace$
 - $Größe = |Basis|$
 - $Ladenprodukte \subseteq Produkte$

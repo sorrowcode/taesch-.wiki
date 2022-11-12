@@ -396,7 +396,6 @@ Damit die Einkaufselemente eine Priorisierung erhalten bzw. in eine Reihen gebra
 - $Produkte = \lbrace produkt_1, produkt_2, ... \rbrace$
 - $Einkaufszettel \subseteq Produkte$
 - $Einkauf \subseteq Einkaufszettel$
-- $Basis = \lbrace Einkauf_1, Einkauf_2, ... \rbrace$
 - $Basis = \mathop{\bigcup}\limits_{j\in [k]} Einkauf_j \subseteq Produkte$
 - $Größe = |Basis|$
 - $Ladenprodukte \subseteq Produkte$

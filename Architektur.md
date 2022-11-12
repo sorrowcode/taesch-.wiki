@@ -399,4 +399,4 @@ Damit die Einkaufselemente eine Priorisierung erhalten bzw. in eine Reihen gebra
 - $Basis = \lbrace Einkauf1, Einkauf2, ... \rbrace$
 - $Größe = |Basis|$
 - $Ladenprodukte \subseteq Produkte$
-- $Angebotprodukte \subseteq Laden$
+- $Angebotprodukte \subseteq Ladenprodukte$

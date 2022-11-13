@@ -14,3 +14,8 @@ gantt
 ## [Dokumentation](Dokumentation)
 
 ## [Termine](Termine)
+
+**Daily**
+
+- Dienstag, 19:00 Uhr
+- Samstag, 15:00 Uhr

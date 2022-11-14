@@ -26,35 +26,70 @@ BiRel(logic, firestore, "requests and sends data")
 ```mermaid
 classDiagram
 class APIQuerier
+APIQuerier : +repository Repository
+APIQuerier o-- Repository
 APIQuerier : -_apiUrl String
 APIQuerier : -_jsonMapData Map~String, dynamic~
 APIQuerier : +makeHTTPRequest() Future<void>
 APIQuerier : +extractJSONData() List<MapSpot>
 
-class MapQueryIndexes
-MapQueryIndexes : +name$ String
-MapQueryIndexes : +latitude$ String
-MapQueryIndexes : +longitude$ String
+class GeolocationTools
+GeolocationTools : +repository Repository
+GeolocationTools o-- Repository
+GeolocationTools : +locateTimeout int
+GeolocationTools : +locationTimerPause int
+GeolocationTools : +getCurrentPosition() Future<void>
+GeolocationTools : -_geolocatorPermissionIsSet() bool
+GeolocationTools : +handleLocationPermission() Future<bool>
+GeolocationTools : +startGeoTimer() void
+
+class OverpassQueryIndexes
+<<enumeration>> OverpassQueryIndexes
+OverpassQueryIndexes : +index int
+OverpassQueryIndexes : +values$ List~OverpassQueryIndexes~
+OverpassQueryIndexes : +name$ OverpassQueryIndexes
+OverpassQueryIndexes o-- OverpassQueryIndexes
+OverpassQueryIndexes : +latitude$ OverpassQueryIndexes
+OverpassQueryIndexes o-- OverpassQueryIndexes
+OverpassQueryIndexes : +longitude$ OverpassQueryIndexes
+OverpassQueryIndexes o-- OverpassQueryIndexes
+OverpassQueryIndexes : +street$ OverpassQueryIndexes
+OverpassQueryIndexes o-- OverpassQueryIndexes
+OverpassQueryIndexes : +houseNumber$ OverpassQueryIndexes
+OverpassQueryIndexes o-- OverpassQueryIndexes
+Enum <|.. OverpassQueryIndexes
 
 class OSMQueries
-OSMQueries : +query1Heilbronn$ String
-OSMQueries : +queryTestAreaParis$ String
-OSMQueries : +queryTestBoundingBoxPostBox$ String
-OSMQueries : +queryTestHighspeedCameras$ String
-OSMQueries : +queryTimeoutSeconds$ int
-OSMQueries : +OSMQueryBuilder()$ String
+OSMQueries : +query1Heilbronn String
+OSMQueries : +queryTestAreaParis String
+OSMQueries : +queryTestBoundingBoxPostBox String
+OSMQueries : +queryTestHighspeedCameras String
+OSMQueries : +queryTimeoutSeconds int
+OSMQueries : +osmQueryBuilder() String
+
+class OSMQueryBuilder
 
 class Repository
-Repository : +isDarkModeEnabled bool
+Repository : -_isDarkModeEnabled bool
 Repository : -_shoppingListItems List~ShoppingListItem~
 Repository : +shoppingListSize ValueNotifier~int~
 Repository o-- ValueNotifier~int~
 Repository : +shopsCache List~Shop~
 Repository : +shopsCacheSize ValueNotifier~int~
 Repository o-- ValueNotifier~int~
+Repository : +userPosition Position
+Repository o-- Position
+Repository : +geolocationTools GeolocationTools
+Repository o-- GeolocationTools
+Repository : +tools MyTools
+Repository o-- MyTools
+Repository : +queries OSMQueries
+Repository o-- OSMQueries
 Repository : -_singleton$ Repository
 Repository o-- Repository
+Repository : +isDarkModeEnabled bool
 Repository : +shoppingListItems List~ShoppingListItem~
+Repository : +fillUpCache() void
 
 class PersistStorage
 PersistStorage : +read() dynamic
@@ -66,23 +101,55 @@ class StorageShopItems
 StorageShopItems : -_db Database
 StorageShopItems o-- Database
 StorageShopItems : +create()$ Future<StorageShopItems>
-StorageShopItems : +delete() Future<void>
+StorageShopItems : +delete() void
 StorageShopItems : +read() Future<List<ShoppingListItem>>
-StorageShopItems : +update() Future<void>
-StorageShopItems : +insert() Future<void>
+StorageShopItems : +update() void
+StorageShopItems : +replace() void
+StorageShopItems : +insert() void
 PersistStorage <|.. StorageShopItems
 
 class App
 App : -_vm AppVM
 App o-- AppVM
 App : +createState() State<StatefulWidget>
-App : +of()$ _AppState?
+App : +of()$ AppState?
 StatefulWidget <|-- App
 
-class _AppState
-_AppState : +build() Widget
-_AppState : +changeTheme() void
-State <|-- _AppState
+class AppState
+AppState : +build() Widget
+AppState : +changeTheme() void
+State <|-- AppState
+
+class QueryException
+QueryException : +logCause() void
+IException <|-- QueryException
+
+class IException
+<<abstract>> IException
+IException : +cause String
+IException : +logger LoggerWrapper
+IException o-- LoggerWrapper
+IException : +logCause()* void
+Exception <|.. IException
+
+class LoggerWrapper
+LoggerWrapper : -_errorLogger$ Logger?
+LoggerWrapper o-- Logger
+LoggerWrapper : -_logger$ Logger?
+LoggerWrapper o-- Logger
+LoggerWrapper : +log() void
+
+class LogLevel
+<<enumeration>> LogLevel
+LogLevel : +index int
+LogLevel : +values$ List~LogLevel~
+LogLevel : +debug$ LogLevel
+LogLevel o-- LogLevel
+LogLevel : +info$ LogLevel
+LogLevel o-- LogLevel
+LogLevel : +error$ LogLevel
+LogLevel o-- LogLevel
+Enum <|.. LogLevel
 
 class Discount
 Discount : -_shoppingListItem List~ShoppingListItem~
@@ -118,6 +185,11 @@ ErrorCase : +emptyField$ ErrorCase
 ErrorCase o-- ErrorCase
 Enum <|.. ErrorCase
 
+class LogMessage
+LogMessage : +message dynamic
+LogMessage : +title dynamic
+LogMessage : +stackTrace StackTrace?
+
 class MapSpot
 MapSpot : +name String
 MapSpot : +long double
@@ -134,6 +206,8 @@ ScreenState : +nearShops$ ScreenState
 ScreenState o-- ScreenState
 ScreenState : +settings$ ScreenState
 ScreenState o-- ScreenState
+ScreenState : +shopsMap$ ScreenState
+ScreenState o-- ScreenState
 Enum <|.. ScreenState
 
 class Shop
@@ -143,6 +217,8 @@ Shop : +discount Discount
 Shop o-- Discount
 Shop : +name String
 Shop : +address String
+Shop : +mapSpot MapSpot
+Shop o-- MapSpot
 
 class ShoppingListItem
 ShoppingListItem : +title String
@@ -188,8 +264,13 @@ WidgetKey : +submitButtonKey$ WidgetKey
 WidgetKey o-- WidgetKey
 Enum <|.. WidgetKey
 
+class IsolateExecutor
+IsolateExecutor : -_function Function
+IsolateExecutor : +run() Future<void>
+
 class MyTools
-MyTools : +getElements()$ List<dynamic>
+MyTools : +getElements() List<dynamic>
+MyTools : +spawnIsolate() void
 
 class AddItemDialog
 AddItemDialog : -_vm AddItemDialogVM
@@ -200,6 +281,8 @@ StatefulWidget <|-- AddItemDialog
 class _AddItemDialogState
 _AddItemDialogState : -_formKey GlobalKey~FormState~
 _AddItemDialogState o-- GlobalKey~FormState~
+_AddItemDialogState : +logger LoggerWrapper
+_AddItemDialogState o-- LoggerWrapper
 _AddItemDialogState : +build() Widget
 State <|-- _AddItemDialogState
 
@@ -210,6 +293,8 @@ ShopsTile : +createState() State<StatefulWidget>
 StatefulWidget <|-- ShopsTile
 
 class _ShopsTileState
+_ShopsTileState : +logger LoggerWrapper
+_ShopsTileState o-- LoggerWrapper
 _ShopsTileState : +build() Widget
 State <|-- _ShopsTileState
 
@@ -222,6 +307,8 @@ StatefulWidget <|-- HomePage
 class _HomePageState
 _HomePageState : -_scaffoldKey GlobalKey~ScaffoldState~
 _HomePageState o-- GlobalKey~ScaffoldState~
+_HomePageState : +logger LoggerWrapper
+_HomePageState o-- LoggerWrapper
 _HomePageState : +build() Widget
 _HomePageState : -_setupSideBarElements() List<Widget>
 _HomePageState : -_getCurrentScreen() Widget
@@ -247,10 +334,12 @@ class SplashPage
 SplashPage : +createState() State<StatefulWidget>
 StatefulWidget <|-- SplashPage
 
-class SplashPageState
-SplashPageState : +initState() void
-SplashPageState : +build() Widget
-State <|-- SplashPageState
+class _SplashPageState
+_SplashPageState : +logger LoggerWrapper
+_SplashPageState o-- LoggerWrapper
+_SplashPageState : +initState() void
+_SplashPageState : +build() Widget
+State <|-- _SplashPageState
 
 class StartingPage
 <<abstract>> StartingPage
@@ -262,6 +351,8 @@ StartingPageState : +vm StartingPageVM
 StartingPageState o-- StartingPageVM
 StartingPageState : +formKey GlobalKey~FormState~
 StartingPageState o-- GlobalKey~FormState~
+StartingPageState : +logger LoggerWrapper
+StartingPageState o-- LoggerWrapper
 StartingPageState : +build() Widget
 StartingPageState : +bodyElements()* List<Widget>
 State <|-- StartingPageState
@@ -273,6 +364,8 @@ NearShopsScreen : +createState() State<StatefulWidget>
 StatefulWidget <|-- NearShopsScreen
 
 class _NearShopsScreenState
+_NearShopsScreenState : +logger LoggerWrapper
+_NearShopsScreenState o-- LoggerWrapper
 _NearShopsScreenState : -_getShopList() List<Widget>
 _NearShopsScreenState : +build() Widget
 State <|-- _NearShopsScreenState
@@ -284,6 +377,8 @@ SettingsScreen : +createState() State<StatefulWidget>
 StatefulWidget <|-- SettingsScreen
 
 class _SettingsScreenState
+_SettingsScreenState : +logger LoggerWrapper
+_SettingsScreenState o-- LoggerWrapper
 _SettingsScreenState : +build() Widget
 State <|-- _SettingsScreenState
 
@@ -294,8 +389,23 @@ ShoppingListScreen : +createState() State<StatefulWidget>
 StatefulWidget <|-- ShoppingListScreen
 
 class _ShoppingListScreenState
+_ShoppingListScreenState : +logger LoggerWrapper
+_ShoppingListScreenState o-- LoggerWrapper
 _ShoppingListScreenState : +build() Widget
 State <|-- _ShoppingListScreenState
+
+class ShopsMapScreen
+ShopsMapScreen : -_vm ShopsMapScreenVM
+ShopsMapScreen o-- ShopsMapScreenVM
+ShopsMapScreen : +createState() State<StatefulWidget>
+StatefulWidget <|-- ShopsMapScreen
+
+class _ShopsMapScreenState
+_ShopsMapScreenState : +logger LoggerWrapper
+_ShopsMapScreenState o-- LoggerWrapper
+_ShopsMapScreenState : -_getMarkersFromSpot() List<Marker>
+_ShopsMapScreenState : +build() Widget
+State <|-- _ShopsMapScreenState
 
 class AppVM
 AppVM : +appTitle String
@@ -363,6 +473,11 @@ SettingsScreenVM : +switchTitle String
 class ShoppingListScreenVM
 ShoppingListScreenVM : +repository Repository
 ShoppingListScreenVM o-- Repository
+
+class ShopsMapScreenVM
+ShopsMapScreenVM : +repository Repository
+ShopsMapScreenVM o-- Repository
+
 
 ```
 

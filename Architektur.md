@@ -526,4 +526,8 @@ Das interne Objekt mit dem gearbeitet wird kann als Formular bezeichnet werden, 
 Wie man sieht besteht ein Eintrag des Formulars aus drei Attributen. Hier sind es drei, diese können aber beliebig und nach Bedarf erwietert und verändert werden. Dieses Schema soll nur als theoretisches Modell wirken, mit dem eine Grundfunktion der Vorhersage (für Einkaufslisten) erklärt wird.
 Wichtig bei diesem Eintrag ist, dass es durch das Attribut "Produktname" eindeutig identifiziert werden kann.
 
-Jetzt gibt es zwei solche Formulare, einmal das $GF$ (generiertes Formular) und das $EF$ (effektives Formular). Das GF ist das vom Algorithmus generierte, und das EF ist die eigentliche (richtige) Liste. Diese Unterscheidung ist dadurch motiviert, dass der Algorithmus während des Lernens einen Vergleich (das EF) braucht, um künftige GFs zu optimieren. Daraus folgt die Notwendigkeit den Unterschied zw. GF und EF zu berechnen. 
+Jetzt gibt es zwei solche Formulare, einmal das $GF$ (generiertes Formular) und das $EF$ (effektives Formular). Das GF ist das vom Algorithmus generierte, und das EF ist die eigentliche (richtige) Liste. Diese Unterscheidung ist dadurch motiviert, dass der Algorithmus während des Lernens einen Vergleich (das EF) braucht, um künftige GFs zu optimieren. Daraus folgt die Notwendigkeit den Unterschied zw. GF und EF zu berechnen. Man betrachte dies des Weiteren als iterativen Prozess, gekennzeichnet durch $GF_t$ und $EF_t$ für die $t$-te Iteration. Für jede Iteration soll ein 'Objekt' generiert werden, das für die Differenz zw. $GF_t$ und $EF_t$ steht. Wir nennen es $P_{\Delta ,t}$. Weiter muss man sich im Klaren sein, wie die Mengen (im Bezug zur Gesamtmenge der $Produkte$) verhalten. Hier das Schema dazu:
+
+
+![m](https://user-images.githubusercontent.com/48109762/202013545-6149da81-e73d-497f-80f7-a5295b6c71fa.PNG)
+

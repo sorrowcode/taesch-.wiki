@@ -521,3 +521,6 @@ Das istz aber zu Beginn nicht möglich, da der Algorithmus noch keine Vorstellun
 
 Das interne Objekt mit dem gearbeitet wird kann als Formular bezeichnet werden, dessen Inhalte widerum auf eine Einkaufsliste/-Zettel abgebildet werden können. Das Formular kann schematisch so dargestellt werden:
 
+![form](https://user-images.githubusercontent.com/48109762/202008418-8078994d-5fc4-4914-8b41-e22feedc744d.PNG)
+
+

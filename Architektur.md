@@ -515,3 +515,6 @@ Damit die Einkaufselemente eine Priorisierung erhalten bzw. in eine Reihen gebra
 - $Größe = |Basis|$
 - $Ladenprodukte \subseteq Produkte$
 - $Angebotprodukte \subseteq Ladenprodukte$
+
+Der Algorithmus soll dazu dienen, eine möglichst genaue Vorhersage einer Einkaufsliste zu generieren. Optimalerweise soll sich der Nutzer keine Gedanken mehr über das was eingekauft werden soll Gedanken machen. 
+Das istz aber zu Beginn nicht möglich, da der Algorithmus noch keine Vorstellung davon hat, welche Päferenzen zum Benutzer gehören. Deshalb muss es einen Weg geben, durch den der Algorithmus kontinuierlich lernen und sich anpassen kann, sodass, nach einer bestimmten Anzahl von Iterationen, immer bessere Einkaufslisten generiert werden können.

@@ -523,4 +523,7 @@ Das interne Objekt mit dem gearbeitet wird kann als Formular bezeichnet werden, 
 
 ![form](https://user-images.githubusercontent.com/48109762/202008418-8078994d-5fc4-4914-8b41-e22feedc744d.PNG)
 
+Wie man sieht besteht ein Eintrag des Formulars aus drei Attributen. Hier sind es drei, diese können aber beliebig und nach Bedarf erwietert und verändert werden. Dieses Schema soll nur als theoretisches Modell wirken, mit dem eine Grundfunktion der Vorhersage (für Einkaufslisten) erklärt wird.
+Wichtig bei diesem Eintrag ist, dass es durch das Attribut "Produktname" eindeutig identifiziert werden kann.
 
+Jetzt gibt es zwei solche Formulare, einmal das $GF$ (generiertes Formular) und das $EF$ (effektives Formular). Das GF ist das vom Algorithmus generierte, und das EF ist die eigentliche (richtige) Liste. Diese Unterscheidung ist dadurch motiviert, dass der Algorithmus während des Lernens einen Vergleich (das EF) braucht, um künftige GFs zu optimieren. Daraus folgt die Notwendigkeit den Unterschied zw. GF und EF zu berechnen. 

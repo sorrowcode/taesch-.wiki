@@ -531,3 +531,10 @@ Jetzt gibt es zwei solche Formulare, einmal das $GF$ (generiertes Formular) und 
 
 ![m](https://user-images.githubusercontent.com/48109762/202013545-6149da81-e73d-497f-80f7-a5295b6c71fa.PNG)
 
+Je größer die Schnittmenge $S$ ist umso besser ist die Approximation von $GF$ an $EF$. Aber es ist auch wichtig zu bemerken, dass Elemente die weder in $GF$ noch $EF$ sind, auch nicht in der Differenz $P_{\Delta ,t}$ aufgeführt werden dürfen. Wir arbeiten also nur mit der Menge $EF \cup GF \subseteq P = Produkte$. Basierend auf dem Beispiel mit drei Attributen kann man $P_{\Delta ,t}$ folgendermaßen definieren:
+$P_{\Delta ,t} := \mathop{\bigcup}\limits_{p\in S}\set{(prio_{p,EF}-prio_{p,GF},0,Menge_{p,EF}-Menge_{p,GF})} \cup \mathop{\bigcup}\limits_{p\in GF\\EF}\set{(prio_p,1,Menge_p)} \cup \mathop{\bigcup}\limits_{p\in EF\\GF}\set{(-prio_p,-1,-Menge_p)}$.
+Der Term $prio_{p\in EF}-prio_{p\in GF}$ kann auch als Differenz $\Delta prio_p$ zusammengefasst werden. Das mittlere Attribut, wo normalerweise der Produktname stehen müsste, ist hier eine Zahl (-1, 0 oder +1). 0 bedeutet, dass das Produkt korrekterweise vorhergesagt wurde, +1 dass es fälschlicherweise vorhergesagt (also zu viel), und -1 fälschlicherweise nicht vorhergesagt wurde (zu wenig).
+Alle Iterationen $P_{\Delta ,t}$ kann man schließlich in ein großes  $P_{\Delta}$ zusammenfassen, das alle Iterationen mittelt:
+ $P_{\Delta}:=\mathop{\Delta}\limits_{t\in [n]} P_{\Delta,t}:= \mathop{\bigcup}\limits_{p\in P}\set{(\frac{\mathop{\Sigma}\limits_{t\in [n]}\Delta prio_{p_t}}{n}, \frac{\mathop{\Sigma}\limits_{t\in [n]}\Delta Produktname_{p_t}}{n}, \frac{\mathop{\Sigma}\limits_{t\in [n]}\Delta Menge_{p_t}}{n})}$, wo 
+$p = p_t \land p_t \in P_{\Delta, t}$ und $n$ ist die Anzahl der Iterationen.
+Das neue $P_{\Delta}$ kann als Grundlage benutzt werden, um basierend auf den Differenzen die in $P_{\Delta}$ enthalten sind schließlich ein neues optimiertes $GF_{n+1}$ zu generieren.

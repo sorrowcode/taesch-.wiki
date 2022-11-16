@@ -538,3 +538,5 @@ Alle Iterationen $P_{\Delta ,t}$ kann man schließlich in ein großes  $P_{\Delt
  $P_{\Delta}:=\mathop{\Delta}\limits_{t\in [n]} P_{\Delta,t}:= \mathop{\bigcup}\limits_{p\in P}\set{(\frac{\mathop{\Sigma}\limits_{t\in [n]}\Delta prio_{p_t}}{n}, \frac{\mathop{\Sigma}\limits_{t\in [n]}\Delta Produktname_{p_t}}{n}, \frac{\mathop{\Sigma}\limits_{t\in [n]}\Delta Menge_{p_t}}{n})}$, wo 
 $p = p_t \land p_t \in P_{\Delta, t}$ und $n$ ist die Anzahl der Iterationen.
 Das neue $P_{\Delta}$ kann als Grundlage benutzt werden, um basierend auf den Differenzen die in $P_{\Delta}$ enthalten sind schließlich ein neues optimiertes $GF_{n+1}$ zu generieren.
+
+#Laufzeitanforderungen

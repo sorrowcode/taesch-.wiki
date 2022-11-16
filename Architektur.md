@@ -539,4 +539,4 @@ Alle Iterationen $P_{\Delta ,t}$ kann man schließlich in ein großes  $P_{\Delt
 $p = p_t \land p_t \in P_{\Delta, t}$ und $n$ ist die Anzahl der Iterationen.
 Das neue $P_{\Delta}$ kann als Grundlage benutzt werden, um basierend auf den Differenzen die in $P_{\Delta}$ enthalten sind schließlich ein neues optimiertes $GF_{n+1}$ zu generieren.
 
-#Laufzeitanforderungen
+### Laufzeitanforderungen

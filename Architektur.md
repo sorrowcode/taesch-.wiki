@@ -544,7 +544,9 @@ $P_{ref} := \mathop{\bigcup}\limits_{p\in P}\set{(\frac{\mathop{\Sigma}\limits_{
 Die einzige Ausnahme für diese Regel ist während der Auswahl der Produkte die im nächsten $GF_{n+1}$ erscheinen sollen. Hierfür reicht es die Differenz des Schlüsselattributs, also $\Delta Produktname$, zu betrachten. Hier orientiert man sich nach dem negativsten Wert, bis hin zum positivsten. Ein negativer Wert steht für ein Produkt welches gekauft, aber vom Algorithmus nicht vorgeschlagen wurde. Solche Produkte sollten künftig vorgeschlagen werden, und sollten aus diesem Grund im nächsten $GF$ auftauchen. Dahingegen stehen pos. Werte für solche die vorgeschlagen, aber nocht gekauft wurden (im Schnitt). Solche Produkte sollten im nächsten $GF$ tendenziell nicht mehr auftauchen, und deshalb weniger priorisiert werden. Da es sich um einen Durchschnitt von diskreten Werten handelt, ist $\Delta Produktname \in [-1;1]$.
 Nachdem das Produkt für das nächste $GF$ gewählt wurde, müssen alle weiteren dazugehörigen Attribute gesetzt werden, hier beispielhaft an $Menge$ erklärt:
 Die $Menge_{n+1}$ setzt sich zusammen aus $Menge_n - \Delta Menge_n$. Das '-'-Vorzeichen bewirkt, dass zu hohe Schätzungen (positiv) und zu niedrige (negativ) im Bezug zur eigentlichen $Menge$ ausgeglichen werden.
+
 ### Laufzeitanforderungen
+
 Dieser Algorithmus ist ein modellhafter Prozess, an welchen man sich orientieren kann wenn es zur Implementierung kommt. Würde der Algorithmus in dieser Form zum Einsatz kommen, gibt es folgenden Nachteil zu beachten:
 Zu jedem Zeitpunkt müssen Objekte für $P_{\Delta, t}$, $EF_t$ und $GF_t$ hinterlegt werden. Dies entspricht $3n$ Objekten die zu Laufzeit existieren müssen. Für ein großes $n$ kann dies entsprechend hohe Speicheranforderungen bedeuten.
 Eine Optimierungsmöglichkeit die dieses Problem löst ist es die Durchschnittswerte in $P_{\Delta}$ kontinuierlich zu akkumulieren, anstatt sie nach $n$ Schritten neu zu berechnen. Dies könnte wie folgt aussehen (wieder am Beispiel $Menge$):
@@ -552,3 +554,72 @@ $\Delta Menge_{n+1}=\frac{((\frac{\Delta Menge_n}{n}*n)+Menge_{n+1})}{n+1}$. Das
 Der existente $\Delta Menge$-Wert ist repräsentativ für die letzten $n$ Iterationen. Da $n$ nicht inkrementiert werden darf, transformiert man $\Delta Menge$ so, dass es nur noch repräsentativ für $n-1$ Iterationen ist. Dafür muss ein Iterationswert verworfen werden, der "Platz" für den neuen kommenden Iterationswert macht, womit schließlich alles wieder repräsentativ für $n$ Iterationen ist. Die Transformation und folgliche Addition des neuen Werts lautet: $\Delta Menge' = \frac{\Delta Menge}{n}*n - (\frac{\Delta Menge}{n})+\Delta Iteration_{++}$. Der Wert der verworfen wird ist der $\Delta$ Wert selbst, aber subtrahiert mit dem mit $n$ skalierten $\Delta$ Wert.
 
 Diese Maßnahmen haben zur Folge, dass statt $3n$ Objekte nur $3$ vorhanden sein müssen (ein $EF$, ein $GF$ und das ständig aktualisierte $P_{\Delta}$).
+
+### Implementierung PoC
+
+```dart
+void main() {
+  var items = initItems();
+  printItems(items);
+  for (int i = 0; i < 100; i++) {
+    shopping(items);
+  }
+  items = sort(items);
+  printItems(items);
+}
+
+List<PrioItem> initItems() {
+  List<PrioItem> items = [];
+  for (int i = 0; i < 5; i++) {
+    items.add(PrioItem(id: i));
+  }
+  return items;
+}
+
+printItems(List<PrioItem> list) {
+  for (int i = 0; i < list.length; i++) {
+    print("--------");
+    print("position: ${i+1}, id: ${list[i].id}");
+    print("prio value: ${list[i].info.prioValue}");
+    print("times bought = ${list[i].info.timesBought}");
+    print("all weights = ${list[i].info.allWeights}");
+    print("weight now = ${list[i].info.weightNow}");
+    print("--------");
+  }
+}
+
+shopping(List<PrioItem> items) {
+  items.shuffle();
+  for (int i = 0; i < items.length; i++) {
+    items[i].info.weightNow = (items.length-i) / items.length;
+    items[i].info.timesBought ++;
+    items[i].info.allWeights += items[i].info.weightNow;
+    items[i].info.prioValue = items[i].info.allWeights / items[i].info.timesBought;
+  }
+  print("--------");
+  print("shopping");
+  print("--------");
+}
+
+List<PrioItem> sort(List<PrioItem> items) {
+  print("--------");
+  print("new sort");
+  print("--------");
+  items.sort((a, b) => a.info.prioValue.compareTo(b.info.prioValue));
+  return List<PrioItem>.from(items.reversed);
+}
+
+class PrioItem {
+  final int id;
+  MetaInformation info = MetaInformation();
+
+  PrioItem({required this.id});
+}
+
+class MetaInformation {
+  int timesBought = 0;
+  double allWeights = 0.0;
+  double weightNow = 0.0;
+  double prioValue = 0.0;
+}
+```

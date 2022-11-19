@@ -559,15 +559,16 @@ Diese Maßnahmen haben zur Folge, dass statt $3n$ Objekte nur $3$ vorhanden sein
 
 ```dart
 void main() {
-  var items = initItems();
+  var items = initItems(); // erstellen einer einkaufsliste
   printItems(items);
   for (int i = 0; i < 100; i++) {
-    shopping(items);
+    shopping(items); // simulieren 100 einkäufe
   }
-  items = sort(items);
-  printItems(items);
+  items = sort(items); // sortieren nach neuen Erkenntnissen
+  printItems(items); // ausgabe
 }
 
+/// erstellen von prio items
 List<PrioItem> initItems() {
   List<PrioItem> items = [];
   for (int i = 0; i < 5; i++) {
@@ -576,6 +577,7 @@ List<PrioItem> initItems() {
   return items;
 }
 
+/// ausgeben von prio items
 printItems(List<PrioItem> list) {
   for (int i = 0; i < list.length; i++) {
     print("--------");
@@ -588,9 +590,10 @@ printItems(List<PrioItem> list) {
   }
 }
 
+/// einkauf
 shopping(List<PrioItem> items) {
-  items.shuffle();
-  for (int i = 0; i < items.length; i++) {
+  items.shuffle(); // zufällige einkaufssimulation
+  for (int i = 0; i < items.length; i++) { // berechnen der neuen Werte
     items[i].info.weightNow = (items.length-i) / items.length;
     items[i].info.timesBought ++;
     items[i].info.allWeights += items[i].info.weightNow;
@@ -601,6 +604,7 @@ shopping(List<PrioItem> items) {
   print("--------");
 }
 
+/// neu sortieren der items
 List<PrioItem> sort(List<PrioItem> items) {
   print("--------");
   print("new sort");

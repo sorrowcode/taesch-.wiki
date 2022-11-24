@@ -25,6 +25,38 @@ BiRel(logic, firestore, "requests and sends data")
 
 ```mermaid
 classDiagram
+class IProductAction
+<<abstract>> IProductAction
+IProductAction : +insertProduct()* Future<void>
+IProductAction : +getProductList()* Future<List<Product>>
+IProductAction : +deleteProduct()* Future<void>
+IProductAction : +deleteProductList()* Future<void>
+Action <|.. IProductAction
+
+class ProductDTO
+ProductDTO : +product Product
+ProductDTO o-- Product
+ProductDTO : +map Map~String, dynamic~
+ProductDTO : +logger LoggerWrapper
+ProductDTO o-- LoggerWrapper
+ProductDTO : +toMap() void
+ProductDTO : +toProduct() void
+
+class SQLDatabase
+SQLDatabase : -_database Database
+SQLDatabase o-- Database
+SQLDatabase : +initialized bool
+SQLDatabase : -_generatedTable String
+SQLDatabase : -_effectiveTable String
+SQLDatabase : +logger LoggerWrapper
+SQLDatabase o-- LoggerWrapper
+SQLDatabase : +init() Future<void>
+SQLDatabase : +deleteProduct() Future<void>
+SQLDatabase : +deleteProductList() Future<void>
+SQLDatabase : +getProductList() Future<List<Product>>
+SQLDatabase : +insertProduct() Future<void>
+IProductAction <|.. SQLDatabase
+
 class APIQuerier
 APIQuerier : +repository Repository
 APIQuerier o-- Repository
@@ -71,12 +103,11 @@ class OSMQueryBuilder
 
 class Repository
 Repository : -_isDarkModeEnabled bool
-Repository : -_shoppingListItems List~ShoppingListItem~
-Repository : +shoppingListSize ValueNotifier~int~
-Repository o-- ValueNotifier~int~
 Repository : +shopsCache List~Shop~
 Repository : +shopsCacheSize ValueNotifier~int~
 Repository o-- ValueNotifier~int~
+Repository : +sqlDatabase SQLDatabase
+Repository o-- SQLDatabase
 Repository : +userPosition Position
 Repository o-- Position
 Repository : +geolocationTools GeolocationTools
@@ -88,37 +119,20 @@ Repository o-- OSMQueries
 Repository : -_singleton$ Repository
 Repository o-- Repository
 Repository : +isDarkModeEnabled bool
-Repository : +shoppingListItems List~ShoppingListItem~
 Repository : +fillUpCache() void
-
-class PersistStorage
-PersistStorage : +read() dynamic
-PersistStorage : +insert() void
-PersistStorage : +update() void
-PersistStorage : +delete() void
-
-class StorageShopItems
-StorageShopItems : -_db Database
-StorageShopItems o-- Database
-StorageShopItems : +create()$ Future<StorageShopItems>
-StorageShopItems : +delete() void
-StorageShopItems : +read() Future<List<ShoppingListItem>>
-StorageShopItems : +update() void
-StorageShopItems : +replace() void
-StorageShopItems : +insert() void
-PersistStorage <|.. StorageShopItems
 
 class App
 App : -_vm AppVM
 App o-- AppVM
+App : -_controller ThemeController
+App o-- ThemeController
 App : +createState() State<StatefulWidget>
-App : +of()$ AppState?
 StatefulWidget <|-- App
 
-class AppState
-AppState : +build() Widget
-AppState : +changeTheme() void
-State <|-- AppState
+class _AppState
+_AppState : +build() Widget
+_AppState : -_mode() ThemeMode
+State <|-- _AppState
 
 class QueryException
 QueryException : +logCause() void
@@ -131,6 +145,21 @@ IException : +logger LoggerWrapper
 IException o-- LoggerWrapper
 IException : +logCause()* void
 Exception <|.. IException
+
+class ThemeController
+ThemeController : +themePrefKey$ String
+ThemeController : -_darkTheme bool
+ThemeController : -_prefs SharedPreferences
+ThemeController o-- SharedPreferences
+ThemeController : +darkTheme bool
+ThemeController : +of()$ ThemeController
+ChangeNotifier <|-- ThemeController
+
+class ThemeControllerProvider
+ThemeControllerProvider : +controller ThemeController
+ThemeControllerProvider o-- ThemeController
+ThemeControllerProvider : +updateShouldNotify() bool
+InheritedWidget <|-- ThemeControllerProvider
 
 class LoggerWrapper
 LoggerWrapper : -_errorLogger$ Logger?
@@ -151,9 +180,12 @@ LogLevel : +error$ LogLevel
 LogLevel o-- LogLevel
 Enum <|.. LogLevel
 
+class Action
+<<abstract>> Action
+
 class Discount
-Discount : -_shoppingListItem List~ShoppingListItem~
-Discount : +shoppingListItem List~ShoppingListItem~
+Discount : -_productList List~Product~
+Discount : +productList List~Product~
 
 class ErrorCase
 <<enumeration>> ErrorCase
@@ -196,6 +228,39 @@ MapSpot : +long double
 MapSpot : +lat double
 MapSpot : +address String
 
+class Product
+Product : +name String
+Product : +imageUrl String
+Product : +quantity int
+Product : +tags List~Tag~
+Product : +metadata ProductMetadata
+Product o-- ProductMetadata
+
+class ProductDTOMapData
+<<enumeration>> ProductDTOMapData
+ProductDTOMapData : +index int
+ProductDTOMapData : +values$ List~ProductDTOMapData~
+ProductDTOMapData : +name$ ProductDTOMapData
+ProductDTOMapData o-- ProductDTOMapData
+ProductDTOMapData : +imageUrl$ ProductDTOMapData
+ProductDTOMapData o-- ProductDTOMapData
+ProductDTOMapData : +quantity$ ProductDTOMapData
+ProductDTOMapData o-- ProductDTOMapData
+ProductDTOMapData : +tags$ ProductDTOMapData
+ProductDTOMapData o-- ProductDTOMapData
+ProductDTOMapData : +positionValue$ ProductDTOMapData
+ProductDTOMapData o-- ProductDTOMapData
+ProductDTOMapData : +sumOfAllWeights$ ProductDTOMapData
+ProductDTOMapData o-- ProductDTOMapData
+ProductDTOMapData : +timesBought$ ProductDTOMapData
+ProductDTOMapData o-- ProductDTOMapData
+Enum <|.. ProductDTOMapData
+
+class ProductMetadata
+ProductMetadata : +positionValue double
+ProductMetadata : +sumOfAllWeights double
+ProductMetadata : +timesBought int
+
 class ScreenState
 <<enumeration>> ScreenState
 ScreenState : +index int
@@ -220,18 +285,8 @@ Shop : +address String
 Shop : +mapSpot MapSpot
 Shop o-- MapSpot
 
-class ShoppingListItem
-ShoppingListItem : +title String
-ShoppingListItem : +image String
-ShoppingListItem : +tags List~Tag~
-ShoppingListItem : +weight double
-ShoppingListItem : +toMap() Map<String, dynamic>
-ShoppingListItem : +toString() String
-
 class Tag
-Tag : +tagName String
-Tag : -_priorityValue double
-Tag : +priorityValue double
+Tag : +name String
 
 class User
 User : +username String
@@ -261,6 +316,8 @@ WidgetKey o-- WidgetKey
 WidgetKey : +secondPasswordRegisterKey$ WidgetKey
 WidgetKey o-- WidgetKey
 WidgetKey : +submitButtonKey$ WidgetKey
+WidgetKey o-- WidgetKey
+WidgetKey : +shoppingListScreenListTile$ WidgetKey
 WidgetKey o-- WidgetKey
 Enum <|.. WidgetKey
 
@@ -299,8 +356,6 @@ _ShopsTileState : +build() Widget
 State <|-- _ShopsTileState
 
 class HomePage
-HomePage : -_vm HomePageVM
-HomePage o-- HomePageVM
 HomePage : +createState() State<StatefulWidget>
 StatefulWidget <|-- HomePage
 
@@ -309,9 +364,13 @@ _HomePageState : -_scaffoldKey GlobalKey~ScaffoldState~
 _HomePageState o-- GlobalKey~ScaffoldState~
 _HomePageState : +logger LoggerWrapper
 _HomePageState o-- LoggerWrapper
+_HomePageState : +screen Widget
+_HomePageState o-- Widget
+_HomePageState : -_vm HomePageVM
+_HomePageState o-- HomePageVM
 _HomePageState : +build() Widget
 _HomePageState : -_setupSideBarElements() List<Widget>
-_HomePageState : -_getCurrentScreen() Widget
+_HomePageState : -_getCurrentScreen() void
 State <|-- _HomePageState
 
 class LoginPage
@@ -337,6 +396,8 @@ StatefulWidget <|-- SplashPage
 class _SplashPageState
 _SplashPageState : +logger LoggerWrapper
 _SplashPageState o-- LoggerWrapper
+_SplashPageState : +repository Repository
+_SplashPageState o-- Repository
 _SplashPageState : +initState() void
 _SplashPageState : +build() Widget
 State <|-- _SplashPageState
@@ -409,16 +470,14 @@ State <|-- _ShopsMapScreenState
 
 class AppVM
 AppVM : +appTitle String
-AppVM : +repository Repository
-AppVM o-- Repository
 AppVM : +mode ThemeMode
 AppVM o-- ThemeMode
 
 class AddItemDialogVM
 AddItemDialogVM : +title String
 AddItemDialogVM : +textFormHint String
-AddItemDialogVM : +temp ShoppingListItem
-AddItemDialogVM o-- ShoppingListItem
+AddItemDialogVM : +temp Product
+AddItemDialogVM o-- Product
 AddItemDialogVM : +repository Repository
 AddItemDialogVM o-- Repository
 AddItemDialogVM : +validateShoppingListItem() ErrorCase?
@@ -428,10 +487,11 @@ ShopsTileVM : +title String
 ShopsTileVM : +address String
 
 class HomePageVM
-HomePageVM : +repository Repository
-HomePageVM o-- Repository
 HomePageVM : +screenState ScreenState
 HomePageVM o-- ScreenState
+HomePageVM : +init bool
+HomePageVM : +repository Repository
+HomePageVM o-- Repository
 
 class LoginPageVM
 LoginPageVM : +title String
@@ -471,13 +531,13 @@ SettingsScreenVM o-- Repository
 SettingsScreenVM : +switchTitle String
 
 class ShoppingListScreenVM
+ShoppingListScreenVM : +products List~Product~
 ShoppingListScreenVM : +repository Repository
 ShoppingListScreenVM o-- Repository
 
 class ShopsMapScreenVM
 ShopsMapScreenVM : +repository Repository
 ShopsMapScreenVM o-- Repository
-
 
 ```
 

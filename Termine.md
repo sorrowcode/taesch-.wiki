@@ -1,3 +1,4 @@
+- [25.11.2022](25.11.2022), 13 Uhr - Sprint Planning + Retrospektive
 - [09.11.2022](09.11.2022), 15 Uhr - Sprint Planning + Retrospektive
 - [07.11.2022](07.11.2022)
 - [02.11.2022](02.11.2022)

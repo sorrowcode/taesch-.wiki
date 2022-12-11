@@ -97,18 +97,32 @@ OSMQueries : +queryTestAreaParis String
 OSMQueries : +queryTestBoundingBoxPostBox String
 OSMQueries : +queryTestHighspeedCameras String
 OSMQueries : +queryTimeoutSeconds int
+OSMQueries : +maxSearchRadius int
+OSMQueries : +minSearchRadius int
+OSMQueries : -_searchRadius int
+OSMQueries : -_locationLat double
+OSMQueries : -_locationLong double
+OSMQueries : -_fixedLocation QueryLocation
+OSMQueries o-- QueryLocation
+OSMQueries : +setSearchRadiusMeters() void
+OSMQueries : +getSearchRadiusMeters() int
+OSMQueries : +setQueryLocation() void
+OSMQueries : +getQueryLocation() QueryLocation
+OSMQueries : +setCustomLocation() void
+OSMQueries : +getCustomLocation() LatLng
 OSMQueries : +osmQueryBuilder() String
 
 class OSMQueryBuilder
 
 class Repository
+Repository : +nearShopsScreenTitle String
 Repository : -_isDarkModeEnabled bool
 Repository : +shopsCache List~Shop~
 Repository : +shopsCacheSize ValueNotifier~int~
 Repository o-- ValueNotifier~int~
 Repository : +sqlDatabase SQLDatabase
 Repository o-- SQLDatabase
-Repository : +userPosition Position
+Repository : -_userPosition Position
 Repository o-- Position
 Repository : +geolocationTools GeolocationTools
 Repository o-- GeolocationTools
@@ -119,6 +133,8 @@ Repository o-- OSMQueries
 Repository : -_singleton$ Repository
 Repository o-- Repository
 Repository : +isDarkModeEnabled bool
+Repository : +setPosition() void
+Repository : +getUserPosition() Position
 Repository : +fillUpCache() void
 
 class App
@@ -261,6 +277,20 @@ ProductMetadata : +positionValue double
 ProductMetadata : +sumOfAllWeights double
 ProductMetadata : +timesBought int
 
+class QueryLocation
+<<enumeration>> QueryLocation
+QueryLocation : +index int
+QueryLocation : +values$ List~QueryLocation~
+QueryLocation : +heilbronn$ QueryLocation
+QueryLocation o-- QueryLocation
+QueryLocation : +neckarsulm$ QueryLocation
+QueryLocation o-- QueryLocation
+QueryLocation : +karlsruhe$ QueryLocation
+QueryLocation o-- QueryLocation
+QueryLocation : +stuttgart$ QueryLocation
+QueryLocation o-- QueryLocation
+Enum <|.. QueryLocation
+
 class ScreenState
 <<enumeration>> ScreenState
 ScreenState : +index int
@@ -319,6 +349,10 @@ WidgetKey : +submitButtonKey$ WidgetKey
 WidgetKey o-- WidgetKey
 WidgetKey : +shoppingListScreenListTile$ WidgetKey
 WidgetKey o-- WidgetKey
+WidgetKey : +searchButtonKey$ WidgetKey
+WidgetKey o-- WidgetKey
+WidgetKey : +redMarkerKey$ WidgetKey
+WidgetKey o-- WidgetKey
 Enum <|.. WidgetKey
 
 class IsolateExecutor
@@ -346,6 +380,8 @@ State <|-- _AddItemDialogState
 class ShopsTile
 ShopsTile : -_vm ShopsTileVM
 ShopsTile o-- ShopsTileVM
+ShopsTile : +callBack void Function
+ShopsTile o-- void Function
 ShopsTile : +createState() State<StatefulWidget>
 StatefulWidget <|-- ShopsTile
 
@@ -476,11 +512,16 @@ AppVM o-- ThemeMode
 class AddItemDialogVM
 AddItemDialogVM : +title String
 AddItemDialogVM : +textFormHint String
-AddItemDialogVM : +temp Product
+AddItemDialogVM : +tagFormHint String
+AddItemDialogVM : +temp Product?
 AddItemDialogVM o-- Product
+AddItemDialogVM : +tags HashSet~Tag~
+AddItemDialogVM o-- HashSet~Tag~
 AddItemDialogVM : +repository Repository
 AddItemDialogVM o-- Repository
 AddItemDialogVM : +validateShoppingListItem() ErrorCase?
+AddItemDialogVM : +validateTags() dynamic
+AddItemDialogVM : +tagValidator() bool
 
 class ShopsTileVM
 ShopsTileVM : +title String
@@ -523,6 +564,9 @@ NearShopsScreenVM : -_apiQuerier APIQuerier
 NearShopsScreenVM o-- APIQuerier
 NearShopsScreenVM : +repository Repository
 NearShopsScreenVM o-- Repository
+NearShopsScreenVM : +isMap bool
+NearShopsScreenVM : +selectedShop Shop
+NearShopsScreenVM o-- Shop
 NearShopsScreenVM : +loadShops() void
 
 class SettingsScreenVM
@@ -538,6 +582,8 @@ ShoppingListScreenVM o-- Repository
 class ShopsMapScreenVM
 ShopsMapScreenVM : +repository Repository
 ShopsMapScreenVM o-- Repository
+ShopsMapScreenVM : +shop Shop?
+ShopsMapScreenVM o-- Shop
 
 ```
 
